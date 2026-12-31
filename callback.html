@@ -1,3 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connected</title><link rel="stylesheet" href="style.css"><meta name="robots" content="noindex"></head>
-<body><main><h1>Almost done</h1><p id="m">Copy this page's full address and paste it into the Setup Wizard on the Mac.</p>
-<p><button onclick="navigator.clipboard.writeText(location.href).then(()=>{document.getElementById('m').textContent='Copied — paste it into the Setup Wizard.'})">Copy address</button></p></main></body></html>
+<body><main><h1>Almost done</h1><p id="m">Connecting to the studio…</p>
+<p><button id="copy" style="display:none" onclick="navigator.clipboard.writeText(location.href).then(()=>{document.getElementById('m').textContent='Copied — paste it into the Setup Wizard.'})">Copy address</button></p></main>
+<script>
+fetch('http://127.0.0.1:19900/callback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:location.href})})
+ .then(r=>r.json()).then(r=>{if(r.ok){document.getElementById('m').textContent='Connected. Taking you back to the Studio Console…';setTimeout(()=>location.replace('studio.html'),900)}else throw r})
+ .catch(()=>{document.getElementById('m').textContent="Copy this page's full address and paste it into the Setup Wizard on the Mac.";document.getElementById('copy').style.display=''});
+</script></body></html>
