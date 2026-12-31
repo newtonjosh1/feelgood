@@ -1,0 +1,5 @@
+:root{color-scheme:light dark;--bg:#fafafa;--fg:#151515;--mut:#666;--acc:#ff2d55}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0d0f;--fg:#eee;--mut:#9a9a9a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px}h1{font-size:34px;margin:0 0 8px}h2{margin-top:32px}
+a{color:var(--acc)}p.mut,footer{color:var(--mut)}footer{max-width:720px;margin:0 auto;padding:24px 16px;font-size:14px}
